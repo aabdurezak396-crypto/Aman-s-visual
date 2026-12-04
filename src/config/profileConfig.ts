@@ -34,10 +34,8 @@ export interface ProfileConfig {
 
 /**
  * ============================================================================
- * CENTRALIZED PROFILE & SOCIAL LINKS CONFIGURATION
- * Edit your real phone number, email, and social profile links below.
- * Empty values will prompt a quick setup modal when clicked instead of
- * routing to fake placeholder URLs.
+ * CENTRALIZED PUBLIC PROFILE & SOCIAL LINKS CONFIGURATION
+ * All public visitors read these shared links directly.
  * ============================================================================
  */
 export const PROFILE_CONFIG: ProfileConfig = {
@@ -51,35 +49,35 @@ export const PROFILE_CONFIG: ProfileConfig = {
     fullName: "Aman's Visual",
     organization: "AMAN'S VISUAL",
     jobTitle: 'Creative Designer — Graphic Design, Video Editing & Digital Marketing',
-    phone: '', // e.g. '+251912345678'
+    phone: '+251972190543',
     email: 'aabdurezak396@gmail.com',
   },
   socials: [
     {
       id: 'whatsapp',
       label: 'WhatsApp',
-      value: '', // e.g. '+251912345678' or 'https://wa.me/251912345678'
+      value: '+251972190543',
       placeholder: '+251 912 345 678 or https://wa.me/...',
       helperText: 'Enter your WhatsApp phone number with country code or wa.me link',
     },
     {
       id: 'instagram',
       label: 'Instagram',
-      value: '', // e.g. '@amansvisual' or 'https://instagram.com/amansvisual'
+      value: '@amanabdu34',
       placeholder: '@username or https://instagram.com/username',
       helperText: 'Enter your Instagram handle or full profile URL',
     },
     {
       id: 'tiktok',
       label: 'TikTok',
-      value: '', // e.g. '@amansvisual' or 'https://www.tiktok.com/@amansvisual'
+      value: '@amanabdu36',
       placeholder: '@username or https://tiktok.com/@username',
       helperText: 'Enter your TikTok handle or full profile URL',
     },
     {
       id: 'telegram',
       label: 'Telegram',
-      value: '', // e.g. '@amansvisual' or 'https://t.me/amansvisual'
+      value: '@amanabdu37',
       placeholder: '@username or https://t.me/username',
       helperText: 'Enter your Telegram username or t.me link',
     },
@@ -93,7 +91,7 @@ export const PROFILE_CONFIG: ProfileConfig = {
     {
       id: 'portfolio',
       label: 'Portfolio Website',
-      value: '', // e.g. 'https://amansvisual.com'
+      value: 'https://degan76.my.canva.site/amanportfolio',
       placeholder: 'https://yourportfolio.com',
       helperText: 'Enter the full URL to your creative portfolio website',
     },
