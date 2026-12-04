@@ -113,7 +113,7 @@ export const PAYMENT_METHODS: PaymentMethodItem[] = [
     id: 'awash',
     providerName: 'AWASH BANK',
     numberLabel: 'Account Number',
-    accountNumber: '0142511803361300',
+    accountNumber: '014251803361300',
     accountName: 'Aman Abdurezak',
   },
   {
