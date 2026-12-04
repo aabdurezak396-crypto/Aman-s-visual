@@ -3,55 +3,18 @@ import { Phone, Mail, UserPlus, ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import { motion } from 'motion/react';
 import {
   PROFILE_CONFIG,
-  ProfileConfig,
   SocialLinkItem,
-  SocialPlatformId,
   resolveEmailHref,
   resolvePhoneHref,
   resolveSocialUrl,
 } from './config/profileConfig';
 import { SocialBrandIcon, VerifiedBadgeIcon } from './components/Icons';
 import { AvLogo } from './components/AvLogo';
-import { LinkConfigModal } from './components/LinkConfigModal';
 import { downloadVCard } from './utils/vcard';
 import { useHoverTapGlow } from './hooks/useHoverTapGlow';
 
-const STORAGE_KEY = 'amans_visual_profile_links_v1';
-
-function loadSavedConfig(): ProfileConfig {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return PROFILE_CONFIG;
-    const parsed = JSON.parse(raw) as Partial<{
-      phone: string;
-      email: string;
-      socials: Partial<Record<SocialPlatformId, string>>;
-    }>;
-
-    return {
-      ...PROFILE_CONFIG,
-      contact: {
-        ...PROFILE_CONFIG.contact,
-        phone: typeof parsed.phone === 'string' ? parsed.phone : PROFILE_CONFIG.contact.phone,
-        email: typeof parsed.email === 'string' ? parsed.email : PROFILE_CONFIG.contact.email,
-      },
-      socials: PROFILE_CONFIG.socials.map((item) => ({
-        ...item,
-        value:
-          parsed.socials && typeof parsed.socials[item.id] === 'string'
-            ? (parsed.socials[item.id] as string)
-            : item.value,
-      })),
-    };
-  } catch {
-    return PROFILE_CONFIG;
-  }
-}
-
 export default function App() {
-  const [config, setConfig] = useState<ProfileConfig>(() => loadSavedConfig());
-  const [modalOpen, setModalOpen] = useState(false);
-  const [focusField, setFocusField] = useState<'phone' | 'email' | SocialPlatformId | null>(null);
+  const config = PROFILE_CONFIG;
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [avatarError, setAvatarError] = useState(false);
 
@@ -71,47 +34,11 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
 
-  const handleSaveConfig = (updated: ProfileConfig) => {
-    setConfig(updated);
-    try {
-      const socialsMap = {} as Record<SocialPlatformId, string>;
-      updated.socials.forEach((s) => {
-        socialsMap[s.id] = s.value;
-      });
-      window.localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({
-          phone: updated.contact.phone,
-          email: updated.contact.email,
-          socials: socialsMap,
-        })
-      );
-      setToastMessage('Links saved');
-    } catch {
-      setToastMessage('Links updated for this session');
-    }
-  };
-
-  const handleResetConfig = () => {
-    setConfig(PROFILE_CONFIG);
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // Ignore storage errors
-    }
-    setToastMessage('Links reset to configuration defaults');
-  };
-
-  const openEditorFor = (field: 'phone' | 'email' | SocialPlatformId | null) => {
-    setFocusField(field);
-    setModalOpen(true);
-  };
-
   const handleCallClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const href = resolvePhoneHref(config.contact.phone);
     if (!href) {
       e.preventDefault();
-      openEditorFor('phone');
+      setToastMessage('Phone number is not configured yet');
     }
   };
 
@@ -119,7 +46,7 @@ export default function App() {
     const href = resolveEmailHref(config.contact.email);
     if (!href) {
       e.preventDefault();
-      openEditorFor('email');
+      setToastMessage('Email address is not configured yet');
     }
   };
 
@@ -132,7 +59,7 @@ export default function App() {
     const resolved = resolveSocialUrl(item.id, item.value);
     if (!resolved) {
       e.preventDefault();
-      openEditorFor(item.id);
+      setToastMessage(`${item.label} link is not configured yet`);
     }
   };
 
@@ -607,16 +534,6 @@ export default function App() {
           <span>{toastMessage}</span>
         </div>
       )}
-
-      {/* Centralized Link Configuration Modal */}
-      <LinkConfigModal
-        isOpen={modalOpen}
-        focusField={focusField}
-        config={config}
-        onClose={() => setModalOpen(false)}
-        onSave={handleSaveConfig}
-        onReset={handleResetConfig}
-      />
     </div>
   );
 }
