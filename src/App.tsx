@@ -10,6 +10,7 @@ import {
 } from './config/profileConfig';
 import { SocialBrandIcon, VerifiedBadgeIcon } from './components/Icons';
 import { AvLogo } from './components/AvLogo';
+import { PaymentSection } from './components/PaymentSection';
 import { downloadVCard } from './utils/vcard';
 import { useHoverTapGlow } from './hooks/useHoverTapGlow';
 
@@ -511,6 +512,9 @@ export default function App() {
             );
           })}
         </motion.nav>
+
+        {/* Interactive Payment Info Section */}
+        <PaymentSection />
 
         {/* Minimal Editorial Footer */}
         <footer className="mt-12 sm:mt-14 pb-2 flex flex-col items-center text-center">

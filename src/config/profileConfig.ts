@@ -98,6 +98,40 @@ export const PROFILE_CONFIG: ProfileConfig = {
   ],
 };
 
+export type PaymentMethodId = 'telebirr' | 'cbe' | 'awash';
+
+export interface PaymentMethodItem {
+  id: PaymentMethodId;
+  providerName: string;
+  numberLabel: string;
+  accountNumber: string;
+  accountName: string;
+}
+
+export const PAYMENT_METHODS: PaymentMethodItem[] = [
+  {
+    id: 'awash',
+    providerName: 'AWASH BANK',
+    numberLabel: 'Account Number',
+    accountNumber: '0142511803361300',
+    accountName: 'Aman Abdurezak',
+  },
+  {
+    id: 'cbe',
+    providerName: 'COMMERCIAL BANK OF ETHIOPIA',
+    numberLabel: 'Account Number',
+    accountNumber: '1000756883643',
+    accountName: 'Aman Abdurezak',
+  },
+  {
+    id: 'telebirr',
+    providerName: 'TELEBIRR',
+    numberLabel: 'Phone Number',
+    accountNumber: '+251972190543',
+    accountName: 'Aman',
+  },
+];
+
 export function resolvePhoneHref(raw: string): string {
   const cleaned = raw.trim().replace(/[^\d+]/g, '');
   return cleaned ? `tel:${cleaned}` : '';
