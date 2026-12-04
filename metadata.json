@@ -1,0 +1,6 @@
+{
+  "name": "AMAN'S VISUAL — Creative Digital Identity",
+  "description": "Creative Digital Identity card for AMAN'S VISUAL — Graphic Design, Video Editing, and Digital Marketing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
